@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-to-parquet"
+version = "0.1.0"
+description = "Convert Nexus HDF5 files to Parquet"
+authors = [{name = "Marshall McDonnell"}]
+license = {text = "BSD-3-Clause"}
+dependencies = [
+    "h5py",
+    "pandas",
+    "pyarrow",
+    "click"
+]
+
+[project.scripts]
+nexus-to-parquet = "nexus_to_parquet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
